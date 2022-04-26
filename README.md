@@ -47,6 +47,7 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
    + Title
    + Author
    + Date (year only)
+   + URL
 
 4. `chapters/index.md`: The template defaults to `.md` files, but you can 
    also use `.ipynb`. If you are using the latter, delete `index.md`, start 
