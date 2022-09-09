@@ -92,8 +92,8 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
 
 _[UC Davis DataLab](https://datalab.ucdavis.edu/)_  
 _QUARTER YEAR_  
-_Instructor: YOUR NAME <<YOU@YOUR.EMAIL>>_  
-_Helpers: HELPER NAME <<HELPER@THEIR.EMAIL>>_
+_Instructor: YOUR NAME <<YOUR_EMAIL@ucdavis.edu>>_  
+_Maintainer: MAINTAINER'S NAME <<MAINTAINER_EMAIL@ucdavis.edu>>_  
 
 * [Reader](https://ucdavisdatalab.github.io/YOUR_REPOSITORY/)
 * [Event Page](https://datalab.ucdavis.edu/eventscalendar/YOUR_EVENT/)
@@ -106,11 +106,15 @@ The course reader is a live webpage, hosted through GitHub, where you can enter
 curriculum content and post it to a public-facing site for learners.
 
 To make alterations to the reader:
+	  
+1.  Check in with the reader's current maintainer and notify them about your 
+    intended changes. Maintainers might ask you to open an issue, use pull 
+    requests, tag your commits with versions, etc.
 
-1.  Run `git pull`, or if it's your first time contributing, see the
-    [Setup](#setup) section of this document.
+2.  Run `git pull`, or if it's your first time contributing, see
+    [Setup](#setup).
 
-2.  Edit an existing chapter file or create a new one. Chapter files may be 
+3.  Edit an existing chapter file or create a new one. Chapter files may be 
     either Markdown files (`.md`) or Jupyter Notebook files (`.ipynb`). Either 
     is fine, but you must remain consistent across the reader (i.e. don't mix 
     and match filetypes). Put all chapter filess in the `chapters/` directory.
@@ -125,10 +129,10 @@ To make alterations to the reader:
 
     Put any supporting resources in `data/` or `img/`.
 
-3.  Run the command `jupyter-book build .` in a shell at the top level of the
+4.  Run the command `jupyter-book build .` in a shell at the top level of the
     repo to regenerate the HTML files in the `_build/`.
 
-4.  When you're finished, `git add`:
+5.  When you're finished, `git add`:
     - Any files you edited directly
     - Any supporting media you added to `img/`
 
@@ -136,7 +140,7 @@ To make alterations to the reader:
     repo, which contains source materials for the web page (but not the web
     page itself).
 
-5.  Run the command `ghp-import -n -p -f _build/html` in a shell at the top
+6.  Run the command `ghp-import -n -p -f _build/html` in a shell at the top
     level of the repo to update the `gh-pages` branch of the repo. This uses
     the [`ghp-import` Python package][ghp-import], which you will need to
     install first (`pip install ghp-import`). The live web page will update
