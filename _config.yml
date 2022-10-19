@@ -42,6 +42,7 @@ html:
 sphinx:
   config:
     html_show_copyright: false
+    language: en-us
 
 parse:
   myst_enable_extensions:
