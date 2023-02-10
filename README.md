@@ -49,13 +49,17 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
    + Date (year only)
    + URL
 
-4. `chapters/index.md`: The template defaults to `.md` files, but you can 
-   also use `.ipynb`. If you are using the latter, delete `index.md`, start 
-   an instance of Jupyter Notebook, and create a new file: 
-   `chapters/index.ipynb`. _You must create this file within Jupyter Notebook_.
+4. `chapters/index.md`: You can write chapters as Markdown (`.md`) files,
+   Jupyter Notebook (`.ipynb`) files, or a mix of both. The template defaults
+   to Markdown files. If you want to use a Jupyter notebook for the front page,
+   delete `index.md` and use Jupyter to create `index.ipynb` instead.
 
-5. `_toc.yml`: Register `index.md/ipynb` in this file under `chapters`. Any 
-   subsequent chapters must also be registered like this as well.
+5. `_toc.yml`: This file is the table of contents for the book. Any chapters
+   that are not registered here will not appear in the book. The `index.md` (or
+   `index.ipynb`) and `01_example.md` chapters are already registered. Note
+   that you should not specify the file extension in the table of contents. If
+   you rename or add any chapters, you must update the table of contents in
+   order for them to appear in the book.
 
 6. Compile your book with:
 
@@ -67,21 +71,22 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
    versions of your reader. This should not be added to Git (a `.gitignore` 
    file is already in the template).
 
-7. `git add` all changed files, then `git commit` and `git push`.
+7. `git add` all of the changed files, then `git commit` and `git push`.
 
-8. Serving Jupyter Books requires some special handling. Once you've committed 
-   your files, you need to run one more command, which will automatically push 
-   the rendered files to a new branch on GitHub:
+8. This template is set up to serve the reader from the `gh-pages` branch of
+   the repository rather than a directory in the `main` branch (in contrast to
+   our Bookdown template). Once you've committed your files, you need to run
+   one more command, which will automatically push the rendered HTML files to
+   the `gh-pages` branch on GitHub:
 
    ```sh
    ghp-import -n -p -f _build/html
    ```
 
-   From here, all rendered files will live on a `gh-pages` branch. Check to
-   make sure GitHub serves from this branch by going to Settings/Pages on 
-   GitHub. Select this branch if it is not already selected. _You must run 
-   the `ghp-import ...` step every time you wish to push updates to the live 
-   site on GitHub._
+   Make sure the GitHub repo is configured to serve pages from the `gh-pages`
+   branch by going to `Settings/Pages` on GitHub. Select the `gh-pages` branch
+   if it isn't selected already. _You must run the `ghp-import ...` step every
+   time you wish to push updates to the live site on GitHub._
 
 9. `README.md`: Remove these template instructions, which end at this step, 
    and, if you'd like, `git add` this file and `commit`/`push` it.
