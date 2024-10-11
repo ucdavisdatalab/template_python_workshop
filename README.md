@@ -80,7 +80,9 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
    the `gh-pages` branch on GitHub:
 
    ```sh
-   ghp-import -n -p -f _build/html
+   ghp-import -nop _build/html
+   # Or equivalently:
+   # ghp-import --no-jekyll --no-history --push _build/html
    ```
 
    Make sure the GitHub repo is configured to serve pages from the `gh-pages`
@@ -97,7 +99,7 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
 
 _[UC Davis DataLab](https://datalab.ucdavis.edu/)_  
 _QUARTER YEAR_  
-_Instructor: YOUR NAME <<YOUR_EMAIL@ucdavis.edu>>_  
+_Instructor: YOUR NAME_  
 _Maintainer: MAINTAINER'S NAME <<MAINTAINER_EMAIL@ucdavis.edu>>_  
 
 * [Reader](https://ucdavisdatalab.github.io/YOUR_REPOSITORY/)
@@ -122,7 +124,7 @@ To make alterations to the reader:
 3.  Edit an existing chapter file or create a new one. Chapter files may be 
     either Markdown files (`.md`) or Jupyter Notebook files (`.ipynb`). Either 
     is fine, but you must remain consistent across the reader (i.e. don't mix 
-    and match filetypes). Put all chapter filess in the `chapters/` directory.
+    and match filetypes). Put all chapter files in the `chapters/` directory.
     Enter your text, code, and other information directly into the file. Make 
     sure your file:
 
