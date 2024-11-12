@@ -1,8 +1,7 @@
 # Template: Workshop Reader
 
-This repository is a template for Python-specific workshop readers for the UC 
-Davis DataLab. It uses [Jupyter Book][jb] to knit the reader. You can also 
-optionally use **Conda** to manage packages (instructions at the bottom).
+This repository is a template for Python-specific workshop readers for the UC
+Davis DataLab. It uses [Jupyter Book][jb] to generate the reader.
 
 To get started, create a new repo on GitHub from this template
 ([instructions][gh]), then `git clone` your new repo.
