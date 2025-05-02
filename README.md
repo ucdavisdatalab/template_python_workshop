@@ -11,43 +11,26 @@ To get started, create a new repo on GitHub from this template
 
 Once you've cloned the repo, here's a checklist of things to do to prepare it:
 
-1. Environment management: @nick-ulle recommends that you use [pixi][], a fast
-   package manager based on the conda ecosystem. A few minutes spent on proper
-   environment management now will save you time (and suffering) later! To
-   install pixi, follow [the official instructions][pixi].
+1. Environment management: we recommend using [Pixi][], a fast package manager
+   based on the conda ecosystem. A few minutes spent on proper environment
+   management now will save you time (and suffering) later! To install Pixi,
+   follow [the official instructions][Pixi].
 
-   Once you've installed pixi, open a terminal and navigate to your local copy
-   of this repo. To initialize pixi for this repo, run:
-
-   ```sh
-   pixi init
-   ```
-
-   This creates a new empty virtual environment. Metadata about the environment
-   and project are recorded in the `pixi.toml` file. Verify and correct the
-   `pixi.toml` file. In particular, make sure the platforms include `linux-64`,
-   `osx-64`, and `win-64`.
-
-   Next, install the jupyter-book and ghp-import packages, which you'll need
-   for development:
+   Once you've installed Pixi, open a terminal and navigate to your local clone
+   of this repo. The repo is already set up with a Pixi virtual environment:
+   explicit dependencies and version constraints are listed in `pixi.toml`, and
+   the exact versions of *all* dependencies are listed in `pixi.lock`. To
+   upgrade to the most recent versions, ignoring the constraints, run:
 
    ```sh
-   pixi add jupyter-book ghp-import
+   pixi upgrade
    ```
 
-   You can also install other packages at this point. The packages you install
-   will be recorded in `pixi.toml` and specific versions of *every* installed
-   package will be recorded in `pixi.lock`. Don't forget to commit both
-   `pixi.toml` and `pixi.lock`!
+   Pixi will upgrade `pixi.toml` and `pixi.lock` to match. Don't forget to
+   commit these files when they change!
 
-   To open a shell in the virtual environment:
-
-   ```sh
-   pixi shell
-   ```
-
-   See the note at the end of this file if you're using Git Bash.
-
+   At this point, you can use `pixi add` to install other packages. See section
+   [Setup](#setup) for more about how to use Pixi.
 
 2. `README.md`: Replace the all-caps text with your workshop details.
    + Title
@@ -79,7 +62,9 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
 6. Compile your book with:
 
    ```sh
-   jupyter-book build .
+   pixi run build
+   # Or equivalently:
+   # pixi run jupyter-book build .
    ``` 
 
    This will generate a new `_build/` directory, which will contain HTML 
@@ -90,20 +75,20 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
 
 8. This template is set up to serve the reader from the `gh-pages` branch of
    the repository rather than a directory in the `main` branch (in contrast to
-   our Bookdown template). Once you've committed your files, you need to run
-   one more command, which will automatically push the rendered HTML files to
-   the `gh-pages` branch on GitHub:
+   our Quarto template). Once you've committed your files, you need to run one
+   more command, which will automatically push the rendered HTML files to the
+   `gh-pages` branch on GitHub:
 
    ```sh
-   ghp-import -nop _build/html
+   pixi run publish
    # Or equivalently:
-   # ghp-import --no-jekyll --no-history --push _build/html
+   # pixi run ghp-import --no-jekyll --no-history --push _build/html
    ```
 
    Make sure the GitHub repo is configured to serve pages from the `gh-pages`
    branch by going to `Settings/Pages` on GitHub. Select the `gh-pages` branch
-   if it isn't selected already. _You must run the `ghp-import ...` step every
-   time you wish to push updates to the live site on GitHub._
+   if it isn't selected already. _You must run the `pixi run publish` step
+   every time you wish to push updates to the live site on GitHub._
 
 9. `README.md`: Remove these template instructions, which end at this step, 
    and, if you'd like, `git add` this file and `commit`/`push` it.
@@ -122,13 +107,14 @@ _Maintainer: MAINTAINER'S NAME <<MAINTAINER_EMAIL@ucdavis.edu>>_
 
 YOUR DESCRIPTION, LEARNING GOALS, PREREQUISITES, ETC
 
+
 ## Contributing
 
-The course reader is a live webpage, hosted through GitHub, where you can enter
-curriculum content and post it to a public-facing site for learners.
+The workshop reader is a live webpage, hosted through GitHub, where you can
+enter curriculum content and post it to a public-facing site for learners.
 
 To make alterations to the reader:
-	  
+
 1.  Check in with the reader's current maintainer and notify them about your 
     intended changes. Maintainers might ask you to open an issue, use pull 
     requests, tag your commits with versions, etc.
@@ -149,14 +135,16 @@ To make alterations to the reader:
       of your chapter. Subsequent section headers should be second-level
       headers (like `## This`) or below.
 
-    Put any supporting resources in `data/` or `img/`.
+    Put any supporting resources in `data/` or `images/`.
 
-4.  Run the command `jupyter-book build .` in a shell at the top level of the
-    repo to regenerate the HTML files in the `_build/`.
+4.  Run the command `pixi run rebuild` in this repository to generate HTML
+    files for the reader in the `_build/` directory. While developing the
+    reader, you can instead run `pixi run build` to only generate HTML for
+    parts of the reader that differ from what's in the `_build/` directory.
 
 5.  When you're finished, `git add`:
     - Any files you edited directly
-    - Any supporting media you added to `img/`
+    - Any supporting media you added to `images/`
 
     Then `git commit` and `git push`. This updates the `main` branch of the
     repo, which contains source materials for the web page (but not the web
@@ -165,29 +153,27 @@ To make alterations to the reader:
 6.  Run the following command in a shell at the top level of the repo to update
     the `gh-pages` branch:
     ```
-    ghp-import -n -p -f _build/html
+    pixi run publish
     ```
-    This uses the [`ghp-import` Python package][ghp-import], which you will
-    need to install first (`pip install ghp-import`). The live web page will
-    update automatically after 1-10 minutes.
+    The live web page will update automatically after 1-10 minutes.
 
 [ghp-import]: https://github.com/c-w/ghp-import
 
 
 ## Setup
 
-We *strongly recommend* using [pixi][], a fast package manager based on the
+We *strongly recommend* using [Pixi][], a fast package manager based on the
 conda ecosystem, to install the packages required to build this reader. To
-install pixi, follow [the official instructions][pixi]. If you prefer not to
-use pixi, it's also possible to manually install the packages using conda or
+install Pixi, follow [the official instructions][Pixi]. If you prefer not to
+use Pixi, it's also possible to manually install the packages using conda or
 mamba.
 
-[pixi]: https://pixi.sh/
+[Pixi]: https://pixi.sh/
 
 The `pixi.toml` file in this repo lists required packages, while the
 `pixi.lock` file lists package versions for each platform. When the lock file
-is present, pixi will attempt to install the exact versions listed. Deleting
-the lock file allows pixi to install other versions, which might help if
+is present, Pixi will attempt to install the exact versions listed. Deleting
+the lock file allows Pixi to install other versions, which might help if
 installation fails (but beware of inconsistencies between package versions).
 
 To install the required packages, open a terminal and navigate to this repo's
