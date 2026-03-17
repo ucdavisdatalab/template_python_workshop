@@ -1,20 +1,12 @@
-# Jupyter Book
+# Project-specific
 _build/*
 
 
-# Quarto
-.quarto
+# Pixi environments
+.pixi/*
+!.pixi/config.toml
 
-
-# Pixi
-.pixi
-*.egg-info
-
-
-# DataLab Project Directory Structure
-data/
-outputs/
-
+# Jupyter Book files
 
 # Python
 __pycache__/
@@ -22,15 +14,25 @@ __pycache__/
 .python-version
 .ipynb_checkpoints
 
-
 # R
 *.rds
 .RData
 .Rhistory
 
+# DataLab project directory structure
+data/*
+outputs/*
 
-# Operating System Metadata
+
+# Operating system files --------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
 ._*
+
+# Files that might appear in the root of a volume
 .DocumentRevisions-V100
 .fseventsd
 .Spotlight-V100
@@ -38,11 +40,10 @@ __pycache__/
 .Trashes
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
 .AppleDB
 .AppleDesktop
-.DS_Store
-.AppleDouble
-.LSOverride
 Network Trash Folder
 Temporary Items
 .apdisk
