@@ -1,21 +1,11 @@
-Overview
-========
+# Overview
 
-YOUR DESCRIPTION
+YOUR DESCRIPTION, PREREQUISITES, ETC
 
-
-Learning Goals
---------------
-
-After completing this workshop, learners should be able to:
-
-LEARNING GOALS
-
-
-Prerequisites
--------------
 
 <!--
+## Prerequisites
+
 No prior programming experience is necessary. Learners should commit to
 attending all four sessions of this series.
 
@@ -33,35 +23,26 @@ experience using R.
 -->
 
 
-YOUR PREQUISITES
-
-
-Computing Requirements
-----------------------
-
 <!--
+## Computing Requirements
+
 Before the workshop, please make sure your computer has a working internet
 connection and the most recent versions of the following software:
 
-* [Anaconda Distribution][anaconda], which by default includes:
+* [Pixi][pixi], with which you should install:
   + [Python 3][python]
-  + [conda][]
   + [JupyterLab][jupyter]
 
 * [R][r]
 
-You can find step-by-step installation instructions in [DataLab's Python
-Install Guide][install-guide]. If you need additional help, come chat with us
-in [DataLab's Office Hours][oh].
+If you need help, come chat with us in [DataLab's Office Hours][oh].
 
-[anaconda]: https://www.anaconda.com/
+[pixi]: https://pixi.prefix.dev/ 
 [python]: https://www.python.org/
-[conda]: https://docs.conda.io/en/latest/
 [jupyter]: https://jupyter.org/
 
 [r]: https://www.r-project.org/
 [rstudio]: https://posit.co/products/open-source/rstudio/
 
-[install-guide]: https://ucdavisdatalab.github.io/install_guides/python-and-python-tools.html#python-and-python-tools
 [oh]: https://datalab.ucdavis.edu/office-hours/
 -->
