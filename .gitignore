@@ -1,12 +1,16 @@
 # Project-specific
 _build/*
 
+# DataLab project directory structure
+data/*
+outputs/*
+
+
+# Data science software files --------------------
 
 # Pixi environments
 .pixi/*
 !.pixi/config.toml
-
-# Jupyter Book files
 
 # Python
 __pycache__/
@@ -19,12 +23,11 @@ __pycache__/
 .RData
 .Rhistory
 
-# DataLab project directory structure
-data/*
-outputs/*
+# Jupyter Book files
 
 
 # Operating system files --------------------
+
 .DS_Store
 .AppleDouble
 .LSOverride
