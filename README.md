@@ -16,6 +16,8 @@ Once you've cloned the repo, here's a checklist of things to do to prepare it:
    management now will save you time (and suffering) later! To install Pixi,
    follow [the official instructions][Pixi].
 
+   [Pixi]: https://pixi.prefix.dev/
+
    Once you've installed Pixi, open a terminal and navigate to your local clone
    of this repo. The repo is already set up with a Pixi virtual environment:
    explicit dependencies and version constraints are listed in `pixi.toml`, and
